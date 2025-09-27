@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+  <section id="formPendaftaran" class="py-12">
+    <div class="container mx-auto px-4 max-w-2xl bg-white rounded-xl shadow-lg p-6">
+      <!-- Progress Bar -->
+      <div class="flex items-center mb-8">
+        <div class="flex-1">
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div id="progressBar" class="bg-teal-600 h-2 rounded-full transition-all duration-300" style="width: 33%;"></div>
+          </div>
+        </div>
+        <span id="stepText" class="ml-4 text-sm font-medium text-gray-700">Step 1 of 3</span>
+      </div>
+
+      <!-- Stepper Form -->
+      <form id="stepForm">
+        <!-- Step 1 -->
+        <div class="step" id="step1">
+          <h2 class="text-lg font-bold mb-4">Data Diri</h2>
+          <div class="mb-3">
+            <label class="block text-sm mb-1">Nama Lengkap</label>
+            <input type="text" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-teal-500">
+          </div>
+          <div class="mb-3">
+            <label class="block text-sm mb-1">Email</label>
+            <input type="email" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-teal-500">
+          </div>
+          <div class="mb-3">
+            <label class="block text-sm mb-1">No. Telepon</label>
+            <input type="tel" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-teal-500">
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step hidden" id="step2">
+          <h2 class="text-lg font-bold mb-4">Upload Dokumen</h2>
+          <div class="mb-3">
+            <label class="block text-sm mb-1">KTP</label>
+            <input type="file" class="w-full border rounded-lg px-3 py-2">
+          </div>
+          <div class="mb-3">
+            <label class="block text-sm mb-1">Paspor</label>
+            <input type="file" class="w-full border rounded-lg px-3 py-2">
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step hidden" id="step3">
+          <h2 class="text-lg font-bold mb-4">Pembayaran</h2>
+          <div class="mb-3">
+            <label class="block text-sm mb-1">Metode Pembayaran</label>
+            <select class="w-full border rounded-lg px-3 py-2">
+              <option>Transfer Bank</option>
+              <option>Kartu Kredit</option>
+              <option>Virtual Account</option>
+            </select>
+          </div>
+          <p class="text-gray-600 text-sm">Setelah menekan tombol daftar, Anda akan diarahkan ke halaman pembayaran.</p>
+        </div>
+
+        <!-- Nav Buttons -->
+        <div class="mt-6 flex justify-between">
+          <button type="button" id="prevBtn" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hidden">Previous</button>
+          <button type="button" id="nextBtn" class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700">Next</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    const progressBar = document.getElementById("progressBar");
+    const stepText = document.getElementById("stepText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function showStep(step) {
+      document.querySelectorAll(".step").forEach((el, idx) => {
+        el.classList.toggle("hidden", idx + 1 !== step);
+      });
+      stepText.textContent = `Step ${step} of ${totalSteps}`;
+      progressBar.style.width = `${(step / totalSteps) * 100}%`;
+
+      prevBtn.classList.toggle("hidden", step === 1);
+      nextBtn.textContent = step === totalSteps ? "Daftar" : "Next";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        showStep(currentStep);
+      } else {
+        // langsung redirect ke dashboard
+      window.location.href = "dashboard_user.html";
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    });
+
+    // Init
+    showStep(currentStep);
+  </script>
+</body>
+</html>

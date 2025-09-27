@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="//unpkg.com/alpinejs" defer></script>
+  <title>Dashboard Jamaah</title>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navbar -->
+  <header class="flex justify-between items-center p-4 bg-white shadow">
+    <div>
+      <h1 class="text-sm font-medium">Assalamualaikum<br><span class="font-bold">Enden Gunaevi</span></h1>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <div x-data="{ open: false }" class="relative">
+      <button @click="open = !open" class="p-2 rounded-md border">
+        ☰
+      </button>
+      <div 
+        x-cloak 
+        x-show="open" 
+        x-transition 
+        @click.away="open = false"
+        class="absolute right-0 mt-2 w-44 bg-white shadow-md rounded-lg overflow-hidden z-50"
+      >
+        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">✏️ Edit Profil</a>
+        <a href="index.html" class="block px-4 py-2 text-red-500 hover:bg-red-100">🚪 Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+ <section class="relative h-64 flex items-center justify-center text-white overflow-hidden">
+  <!-- Background Image -->
+  <div class="absolute inset-0 -z-10">
+    <img src="img/bg1.jpg" alt="Background"
+      class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-teal-500 via-teal/70 to-transparent"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="text-center">
+    <h2 class="text-2xl font-bold">Selamat.</h2>
+    <p>Pendaftaran sudah terverifikasi.</p>
+  </div>
+</section>
+
+  <main class="p-4 space-y-4">
+
+    <!-- Progress Dokumen -->
+    <div class="bg-white shadow rounded-lg p-4">
+      <h3 class="font-semibold text-gray-800 mb-2">Progres dokumen</h3>
+      <p class="text-sm text-gray-500 mb-4">Lengkapi dokumen anda</p>
+      <div class="mb-3">
+        <p class="text-sm">Paspor 70%</p>
+        <div class="w-full bg-gray-200 h-2 rounded">
+          <div class="bg-green-500 h-2 rounded" style="width: 70%"></div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <p class="text-sm">Visa 50%</p>
+        <div class="w-full bg-gray-200 h-2 rounded">
+          <div class="bg-blue-500 h-2 rounded" style="width: 50%"></div>
+        </div>
+      </div>
+      <div>
+        <p class="text-sm">Tiket 30%</p>
+        <div class="w-full bg-gray-200 h-2 rounded">
+          <div class="bg-red-500 h-2 rounded" style="width: 30%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jadwal Keberangkatan -->
+    <div class="bg-white shadow rounded-lg p-4">
+      <h3 class="font-semibold text-gray-800">Jadwal Keberangkatan</h3>
+      <p class="text-sm text-gray-500">Estimasi jadwal keberangkatan</p>
+      <div class="mt-2 text-sm space-y-1">
+        <p>📅 Tanggal: 12 Desember 2025</p>
+        <p>✈️ Itinerary: Jakarta → Madinah → Makkah → Jeddah</p>
+      </div>
+      <button class="mt-3 bg-teal-600 text-white px-4 py-2 rounded-lg">Detail</button>
+    </div>
+
+    <!-- Carousel Hotel -->
+    <!-- Carousel -->
+    <div class="relative overflow-hidden">
+        <div id="carousel" class="carousel flex overflow-x-auto space-x-4 no-scrollbar px-2 snap-x snap-mandatory">
+        
+        <!-- Slide 1 -->
+        <div class="carousel-item min-w-[75%] md:min-w-[30%] bg-white rounded-lg shadow-md snap-center transform transition-all duration-500 scale-100">
+            <img src="img/madinah1.jpg" alt="Umroh" 
+            class="rounded-t-lg w-full h-40 object-cover">
+            <div class="p-3">
+            <h2 class="font-semibold">hotel 1</h2>
+            <p class="text-sm text-gray-500">5 km from current location</p>
+            <span class="text-orange-500 font-bold">5580</span>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="carousel-item min-w-[75%] md:min-w-[30%] bg-white rounded-lg shadow-md snap-center transform transition-all duration-500 scale-90">
+            <img src="img/madinah2.jpg" alt="Umroh + Turki" 
+            class="rounded-t-lg w-full h-40 object-cover">
+            <div class="p-3">
+            <h2 class="font-semibold">hotel 2</h2>
+            <p class="text-sm text-gray-500">5 km from current location</p>
+            <span class="text-orange-500 font-bold">5580</span>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="carousel-item min-w-[75%] md:min-w-[30%] bg-white rounded-lg shadow-md snap-center transform transition-all duration-500 scale-90">
+            <img src="img/madinah1.jpg" alt="Umroh Madinah" 
+            class="rounded-t-lg w-full h-40 object-cover">
+            <div class="p-3">
+            <h2 class="font-semibold">hotel 3</h2>
+            <p class="text-sm text-gray-500">5 km from current location</p>
+            <span class="text-orange-500 font-bold">5580</span>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Informasi Pembayaran -->
+    <div class="bg-white shadow rounded-lg p-4">
+      <h3 class="font-semibold text-gray-800">Informasi Pembayaran</h3>
+      <p class="text-sm text-gray-500">Estimasi jadwal pembayaran</p>
+      <p class="mt-2 text-sm">Total Biaya: <span class="font-bold text-teal-600">Rp 35.000.000</span></p>
+      <p class="text-sm">Status: Lunas (3x cicilan)</p>
+      <ul class="mt-2 text-sm list-disc list-inside text-gray-600">
+        <li>Rp 10.000.000 - 01 Agustus 2025</li>
+        <li>Rp 10.000.000 - 01 September 2025</li>
+        <li>Rp 15.000.000 - 01 Oktober 2025</li>
+      </ul>
+    </div>
+  </main>
+  <!-- Footer -->
+<footer class="bg-teal-900 text-white mt-20 relative rounded-t-3xl">
+  <!-- Footer CTA -->
+    <div class="absolute -top-20 left-1/2 transform -translate-x-1/2 w-11/12 sm:w-3/4 lg:w-1/2">
+    <div class="bg-gradient-to-br from-green-200 via-orange-300 to-red-500 rounded-2xl p-6 text-center shadow-lg">
+        <h3 class="text-2xl font-semibold text-white mb-4">Panduan Haji & Umroh</h3>
+        <a href="edukasi.html" class="bg-white text-red-500 p-3 rounded-xl shadow hover:scale-105 transform transition inline-block">
+        →
+        </a>
+    </div>
+    </div>
+
+
+  <!-- Footer Content -->
+  <div class="container mx-auto  px-6 pt-32 pb-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- About -->
+    <div>
+      <h4 class="font-semibold text-lg mb-3">About us</h4>
+      <p class="text-sm text-gray-200">
+        A smart workspace is a digital environment that brings together all the
+        content of workgroup members with their favorite tools.
+      </p>
+    </div>
+
+    <!-- Sitemap -->
+    <div>
+      <h4 class="font-semibold text-lg mb-3">Sitemap</h4>
+      <div class="grid grid-cols-2 gap-2 text-sm text-gray-200">
+        <a href="#" class="hover:text-white transition">Transfer</a>
+        <a href="#" class="hover:text-white transition">Personal</a>
+        <a href="#" class="hover:text-white transition">Process</a>
+        <a href="#" class="hover:text-white transition">About</a>
+        <a href="#" class="hover:text-white transition">Benefits</a>
+      </div>
+    </div>
+
+    <!-- Social -->
+    <div>
+      <h4 class="font-semibold text-lg mb-3">Social</h4>
+      <div class="grid grid-cols-2 gap-2 text-sm text-gray-200">
+        <a href="#" class="hover:text-white transition">Facebook</a>
+        <a href="#" class="hover:text-white transition">Behance</a>
+        <a href="#" class="hover:text-white transition">Instagram</a>
+        <a href="#" class="hover:text-white transition">Dribbble</a>
+        <a href="#" class="hover:text-white transition">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="border-t border-gray-600 text-center py-4 text-sm text-gray-300">
+    © 2023. All rights reserved
+  </div>
+</footer>
+
+<script>
+  // Detect slide in center and enlarge
+  const carousel = document.getElementById("carousel");
+  const items = document.querySelectorAll(".carousel-item");
+
+  function updateActiveSlide() {
+    let carouselRect = carousel.getBoundingClientRect();
+    let carouselCenter = carouselRect.left + carouselRect.width / 2;
+
+    items.forEach((item) => {
+      let itemRect = item.getBoundingClientRect();
+      let itemCenter = itemRect.left + itemRect.width / 2;
+      let distance = Math.abs(carouselCenter - itemCenter);
+
+      // if close to center, enlarge
+      if (distance < itemRect.width / 2) {
+        item.classList.remove("scale-90");
+        item.classList.add("scale-100");
+      } else {
+        item.classList.remove("scale-100");
+        item.classList.add("scale-90");
+      }
+    });
+  }
+
+  carousel.addEventListener("scroll", () => {
+    window.requestAnimationFrame(updateActiveSlide);
+  });
+
+  // Initial state
+  updateActiveSlide();
+</script>
+</body>
+</html>

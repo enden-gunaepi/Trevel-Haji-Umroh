@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Umroh & Haji</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animasi carousel */
+    .carousel {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full bg-teal-600 text-white z-50 shadow-md">
+    <div class="flex justify-between items-center px-4 py-3">
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-white rounded-full"></div>
+        <span class="font-bold">Travel Logo</span>
+      </div>
+      <!-- Hamburger -->
+      <button id="menuBtn" class="md:hidden focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" 
+          viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" 
+            stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <!-- Menu -->
+      <nav id="menu" class="hidden md:flex space-x-6 font-medium">
+        <a href="#" class="hover:text-yellow-300">Home</a>
+        <a href="#paket" class="hover:text-yellow-300">Paket</a>
+        <a href="#tentang" class="hover:text-yellow-300">Tentang</a>
+        <a href="#kontak" class="hover:text-yellow-300">Kontak</a>
+        <a href="signup.html" class="hover:text-yellow-300 font-bold">Daftar sekarang</a>
+      </nav>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden flex-col bg-teal-700 text-white px-4 py-3 space-y-2">
+      <a href="#" class="block">Home</a>
+      <a href="#paket" class="block">Paket</a>
+      <a href="#tentang" class="block">Tentang</a>
+      <a href="#kontak" class="block">Kontak</a>
+      <a href="signin.html" class="hover:text-yellow-300 font-bold">Daftar sekarang</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <!-- Hero Section -->
+<section class="pt-20 px-4 relative">
+  <div class="text-center mb-6">
+    <h1 class="text-2xl font-bold text-teal-700">Tagline Travel</h1>
+    <p class="text-gray-600">#hashtagtravel</p>
+  </div>
+
+  <!-- Background Image -->
+  <div class="absolute inset-0 top-10 w-full h-64 -z-10">
+    <img src="img/bg1.jpg" alt="Background"
+      class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-white via-white/70 to-transparent"></div>
+  </div>
+
+  <!-- Carousel -->
+  <div class="relative overflow-hidden">
+    <div id="carousel" class="carousel flex overflow-x-auto space-x-4 no-scrollbar px-2 snap-x snap-mandatory">
+      
+      <!-- Slide 1 -->
+      <div class="carousel-item min-w-[75%] md:min-w-[30%] bg-white rounded-lg shadow-md snap-center transform transition-all duration-500 scale-100">
+        <img src="img/madinah1.jpg" alt="Umroh" 
+          class="rounded-t-lg w-full h-40 object-cover">
+        <div class="p-3">
+          <h2 class="font-semibold">Umroh Regular</h2>
+          <p class="text-sm text-gray-500">5 km from current location</p>
+          <span class="text-orange-500 font-bold">5580</span>
+        </div>
+      </div>
+      
+      <!-- Slide 2 -->
+      <div class="carousel-item min-w-[75%] md:min-w-[30%] bg-white rounded-lg shadow-md snap-center transform transition-all duration-500 scale-90">
+        <img src="img/madinah2.jpg" alt="Umroh + Turki" 
+          class="rounded-t-lg w-full h-40 object-cover">
+        <div class="p-3">
+          <h2 class="font-semibold">Umroh + Turki</h2>
+          <p class="text-sm text-gray-500">5 km from current location</p>
+          <span class="text-orange-500 font-bold">5580</span>
+        </div>
+      </div>
+      
+      <!-- Slide 3 -->
+      <div class="carousel-item min-w-[75%] md:min-w-[30%] bg-white rounded-lg shadow-md snap-center transform transition-all duration-500 scale-90">
+        <img src="img/madinah1.jpg" alt="Umroh Madinah" 
+          class="rounded-t-lg w-full h-40 object-cover">
+        <div class="p-3">
+          <h2 class="font-semibold">Umroh Madinah</h2>
+          <p class="text-sm text-gray-500">5 km from current location</p>
+          <span class="text-orange-500 font-bold">5580</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+
+ <!-- Paket List Section -->
+<section id="paket-list" class="py-12 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <!-- Title -->
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Paket Perjalanan</h2>
+
+    <!-- Filter -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+      <div class="flex gap-3">
+        <!-- Filter Harga -->
+        <select id="filterHarga" class="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500">
+          <option value="">Filter Harga</option>
+          <option value="low">Termurah</option>
+          <option value="high">Termahal</option>
+        </select>
+
+        <!-- Filter Keberangkatan -->
+        <select id="filterKeberangkatan" class="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-teal-500">
+          <option value="">Keberangkatan</option>
+          <option value="january">Januari</option>
+          <option value="february">Februari</option>
+          <option value="march">Maret</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Card List -->
+    <div id="paketContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?kaaba" alt="Umroh" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-lg">Umroh Reguler</h3>
+          <p class="text-gray-600 text-sm mb-2">Durasi: 9 Hari</p>
+          <p class="text-teal-600 font-bold text-lg mb-4">$1400 USD</p>
+          <button onclick="showDetail('Umroh Reguler')" 
+                  class="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition">
+            Detail
+          </button>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?mosque" alt="Umroh + Turki" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-lg">Umroh + Turki</h3>
+          <p class="text-gray-600 text-sm mb-2">Durasi: 12 Hari</p>
+          <p class="text-teal-600 font-bold text-lg mb-4">$2000 USD</p>
+          <button onclick="showDetail('Umroh + Turki')" 
+                  class="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition">
+            Detail
+          </button>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?mecca" alt="Umroh VIP" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-lg">Umroh VIP</h3>
+          <p class="text-gray-600 text-sm mb-2">Durasi: 10 Hari</p>
+          <p class="text-teal-600 font-bold text-lg mb-4">$2800 USD</p>
+          <button onclick="showDetail('Umroh VIP')" 
+                  class="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition">
+            Detail
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Detail Paket -->
+<section id="detailPaket" class="hidden min-h-screen bg-gray-50">
+  <!-- Hero Image -->
+  <div class="relative">
+    <img id="detailImage" src="https://source.unsplash.com/600x400/?mecca" alt="Umroh" 
+         class="w-full h-64 object-cover">
+    <button onclick="goBackToList()" 
+            class="absolute top-4 left-4 bg-white p-2 rounded-full shadow-md">
+      ←
+    </button>
+    <div class="absolute bottom-6 left-4 text-white">
+      <h1 id="detailTitle" class="text-2xl font-bold">Umroh</h1>
+      <p class="text-sm">5 km from current location</p>
+    </div>
+  </div>
+
+  <!-- Content Card -->
+  <div class="relative -mt-8 bg-white rounded-t-3xl p-6 shadow-lg">
+    <h2 class="font-semibold text-lg mb-2">About</h2>
+    <p class="text-gray-600 text-sm mb-6">
+      Informasi detail paket perjalanan ini akan ditampilkan di sini.
+    </p>
+  </div>
+</section>
+
+<script>
+  const paketList = document.getElementById("paket-list");
+  const detailPaket = document.getElementById("detailPaket");
+  const detailTitle = document.getElementById("detailTitle");
+  const detailImage = document.getElementById("detailImage");
+
+  function showDetail(title) {
+    paketList.classList.add("hidden");
+    detailPaket.classList.remove("hidden");
+    detailTitle.innerText = title;
+
+    // ganti gambar sesuai judul (dummy)
+    if (title.includes("Turki")) {
+      detailImage.src = "https://source.unsplash.com/600x400/?turkey";
+    } else if (title.includes("VIP")) {
+      detailImage.src = "https://source.unsplash.com/600x400/?luxury";
+    } else {
+      detailImage.src = "https://source.unsplash.com/600x400/?kaaba";
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goBackToList() {
+    detailPaket.classList.add("hidden");
+    paketList.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+
+
+
+  <!-- Testimonial Section -->
+<section id="testimonial" class="px-4 py-12 bg-gray-50">
+  <h2 class="text-lg font-bold text-teal-700 mb-8 text-center">Testimonial</h2>
+  
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    
+    <!-- Card 1 -->
+    <div class="testimonial-card opacity-0 transform translate-y-10 transition duration-700 bg-white p-6 rounded-2xl shadow-md">
+      <div class="flex flex-col items-center">
+        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 
+                     1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 
+                     1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </div>
+        <p class="mt-4 text-center italic text-gray-600">"caption testimoni yang di ungkapkan oleh jamaah terever"</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="testimonial-card opacity-0 transform translate-y-10 transition duration-700 bg-white p-6 rounded-2xl shadow-md">
+      <div class="flex flex-col items-center">
+        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 
+                     1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 
+                     1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </div>
+        <p class="mt-4 text-center italic text-gray-600">"caption testimoni yang di ungkapkan oleh jamaah terever"</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="testimonial-card opacity-0 transform translate-y-10 transition duration-700 bg-white p-6 rounded-2xl shadow-md">
+      <div class="flex flex-col items-center">
+        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 
+                     1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 
+                     1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </div>
+        <p class="mt-4 text-center italic text-gray-600">"caption testimoni yang di ungkapkan oleh jamaah terever"</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer class="bg-teal-900 text-white mt-12 relative rounded-t-3xl">
+  <!-- Footer CTA -->
+    <div class="absolute -top-20 left-1/2 transform -translate-x-1/2 w-11/12 sm:w-3/4 lg:w-1/2">
+    <div class="bg-gradient-to-br from-green-200 via-orange-300 to-red-500 rounded-2xl p-6 text-center shadow-lg">
+        <h3 class="text-2xl font-semibold text-white mb-4">Get started with our</h3>
+        <a href="signin.html" class="bg-white text-red-500 p-3 rounded-xl shadow hover:scale-105 transform transition inline-block">
+        →
+        </a>
+    </div>
+    </div>
+
+
+  <!-- Footer Content -->
+  <div class="container mx-auto px-6 pt-32 pb-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- About -->
+    <div>
+      <h4 class="font-semibold text-lg mb-3">About us</h4>
+      <p class="text-sm text-gray-200">
+        A smart workspace is a digital environment that brings together all the
+        content of workgroup members with their favorite tools.
+      </p>
+    </div>
+
+    <!-- Sitemap -->
+    <div>
+      <h4 class="font-semibold text-lg mb-3">Sitemap</h4>
+      <div class="grid grid-cols-2 gap-2 text-sm text-gray-200">
+        <a href="#" class="hover:text-white transition">Transfer</a>
+        <a href="#" class="hover:text-white transition">Personal</a>
+        <a href="#" class="hover:text-white transition">Process</a>
+        <a href="#" class="hover:text-white transition">About</a>
+        <a href="#" class="hover:text-white transition">Benefits</a>
+      </div>
+    </div>
+
+    <!-- Social -->
+    <div>
+      <h4 class="font-semibold text-lg mb-3">Social</h4>
+      <div class="grid grid-cols-2 gap-2 text-sm text-gray-200">
+        <a href="#" class="hover:text-white transition">Facebook</a>
+        <a href="#" class="hover:text-white transition">Behance</a>
+        <a href="#" class="hover:text-white transition">Instagram</a>
+        <a href="#" class="hover:text-white transition">Dribbble</a>
+        <a href="#" class="hover:text-white transition">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="border-t border-gray-600 text-center py-4 text-sm text-gray-300">
+    © 2023. All rights reserved
+  </div>
+</footer>
+
+
+<script>
+  // Animasi muncul saat discroll
+  const testimonialCards = document.querySelectorAll(".testimonial-card");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove("opacity-0", "translate-y-10");
+        entry.target.classList.add("opacity-100", "translate-y-0");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  testimonialCards.forEach(card => {
+    observer.observe(card);
+  });
+</script>
+
+  <script>
+    // Toggle menu mobile
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  </script>
+
+  <script>
+  // Detect slide in center and enlarge
+  const carousel = document.getElementById("carousel");
+  const items = document.querySelectorAll(".carousel-item");
+
+  function updateActiveSlide() {
+    let carouselRect = carousel.getBoundingClientRect();
+    let carouselCenter = carouselRect.left + carouselRect.width / 2;
+
+    items.forEach((item) => {
+      let itemRect = item.getBoundingClientRect();
+      let itemCenter = itemRect.left + itemRect.width / 2;
+      let distance = Math.abs(carouselCenter - itemCenter);
+
+      // if close to center, enlarge
+      if (distance < itemRect.width / 2) {
+        item.classList.remove("scale-90");
+        item.classList.add("scale-100");
+      } else {
+        item.classList.remove("scale-100");
+        item.classList.add("scale-90");
+      }
+    });
+  }
+
+  carousel.addEventListener("scroll", () => {
+    window.requestAnimationFrame(updateActiveSlide);
+  });
+
+  // Initial state
+  updateActiveSlide();
+</script>
+
+</body>
+</html>
